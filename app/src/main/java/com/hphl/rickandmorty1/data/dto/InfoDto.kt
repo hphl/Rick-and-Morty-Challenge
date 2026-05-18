@@ -1,4 +1,4 @@
-package com.hphl.rickandmorty1.data.model
+package com.hphl.rickandmorty1.data.dto
 
 import com.google.gson.annotations.SerializedName
 

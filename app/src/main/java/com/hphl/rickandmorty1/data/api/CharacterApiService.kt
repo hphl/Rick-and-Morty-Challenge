@@ -1,6 +1,6 @@
 package com.hphl.rickandmorty1.data.api
 
-import com.hphl.rickandmorty1.data.model.CharacterResponseDto
+import com.hphl.rickandmorty1.data.dto.CharacterResponseDto
 import retrofit2.http.GET
 import retrofit2.http.Query
 
