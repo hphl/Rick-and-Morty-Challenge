@@ -3,7 +3,7 @@ package com.hphl.rickandmorty1.presentation.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hphl.rickandmorty1.domain.usecase.GetCharactersUseCase
-import com.hphl.rickandmorty1.presentation.state.CharacterUiState
+import com.hphl.rickandmorty1.presentation.state.CharactersUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,13 +12,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 @HiltViewModel
-class CharacterViewModel @Inject constructor(
+class CharactersViewModel @Inject constructor(
     private val getCharactersUseCase: GetCharactersUseCase
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow<CharacterUiState>(CharacterUiState.Loading)
+    private val _uiState = MutableStateFlow<CharactersUiState>(CharactersUiState.Loading)
 
-    val uiState: StateFlow<CharacterUiState> = _uiState.asStateFlow()
+    val uiState: StateFlow<CharactersUiState> = _uiState.asStateFlow()
 
     init {
         fetchCharacters()
@@ -26,16 +26,16 @@ class CharacterViewModel @Inject constructor(
 
     fun fetchCharacters(page: Int = 1) {
         viewModelScope.launch {
-            _uiState.value = CharacterUiState.Loading
+            _uiState.value = CharactersUiState.Loading
 
             try {
                 val result = getCharactersUseCase(page)
 
-                _uiState.value = CharacterUiState.Success(
+                _uiState.value = CharactersUiState.Success(
                     characters = result.characters
                 )
             } catch (exception: Exception) {
-                _uiState.value = CharacterUiState.Error(
+                _uiState.value = CharactersUiState.Error(
                     message = exception.message ?: "Unknown error"
                 )
             }

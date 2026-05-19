@@ -2,15 +2,15 @@ package com.hphl.rickandmorty1.presentation.state
 
 import com.hphl.rickandmorty1.domain.model.Character
 
-sealed interface CharacterUiState {
+sealed interface CharactersUiState {
 
-    data object Loading : CharacterUiState
+    data object Loading : CharactersUiState
 
     data class Success(
         val characters: List<Character>
-    ) : CharacterUiState
+    ) : CharactersUiState
 
     data class Error(
         val message: String
-    ) : CharacterUiState
+    ) : CharactersUiState
 }
