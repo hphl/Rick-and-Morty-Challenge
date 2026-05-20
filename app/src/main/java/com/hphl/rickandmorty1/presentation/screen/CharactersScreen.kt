@@ -28,7 +28,7 @@ fun CharactersScreen(
 
         is CharactersUiState.Error -> {
             ErrorContent(
-                message = uiState.message,
+                message = "Something went wrong. Please try again.",
                 onRetry = onRetry,
                 modifier = modifier
             )
