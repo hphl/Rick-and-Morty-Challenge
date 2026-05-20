@@ -11,7 +11,7 @@ import com.hphl.rickandmorty1.ui.theme.RickAndMorty1Theme
 fun RickAndMortyApp() {
     RickAndMorty1Theme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            CharacterListScreen(
+            CharactersRoute(
                 modifier = Modifier.padding(innerPadding)
             )
         }
